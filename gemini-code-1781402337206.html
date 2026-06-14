@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZonixAI - Ultimate AI Poster Studio & Social Automation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-corporateNavy text-slate-100 font-sans min-h-screen flex overflow-hidden">
+
+    <aside class="w-64 bg-bgDeep border-r border-slate-800 flex flex-col justify-between hidden md:flex shrink-0 h-screen">
+        <div class="p-6">
+            <div class="text-xl font-black tracking-wider text-white flex items-center gap-2 mb-8">
+                <span class="text-fbBlue">💎</span> ZONIX<span class="text-fbBlue">AI</span>
+            </div>
+            
+            <nav class="space-y-1">
+                <button onclick="switchTab('workspace-tab')" id="link-workspace-tab" class="sidebar-link active-tab w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold transition-all">
+                    <span>💻</span> User Dashboard Workspace
+                </button>
+                <button onclick="switchTab('admin-tab')" id="link-admin-tab" class="sidebar-link inactive-tab w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold transition-all">
+                    <span>⚙️</span> Admin / Control Dashboard
+                </button>
+                <button onclick="switchTab('about-tab')" id="link-about-tab" class="sidebar-link inactive-tab w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold transition-all">
+                    <span>👤</span> About ZonixAI Studio
+                </button>
+                <button onclick="switchTab('docs-tab')" id="link-docs-tab" class="sidebar-link inactive-tab w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold transition-all">
+                    <span>📄</span> How to Use / Docs
+                </button>
+            </nav>
+        </div>
+
+        <div class="p-4 border-t border-slate-800 bg-[#0f1b40]/30 m-4 rounded-xl text-center">
+            <div class="text-[10px] uppercase font-bold tracking-widest text-emerald-400">1-Month Free Trial Active</div>
+            <div class="text-[9px] text-slate-500 mt-1">No Credit Card Gateway Required</div>
+        </div>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto h-screen p-6">
+
+        <div id="workspace-tab" class="tab-content space-y-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-800 pb-5">
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight text-white">Welcome to ZonixAI Dashboard</h1>
+                    <p class="text-sm text-slate-400 mt-1">Manage your AI Image Generation, Media Uploads and Social Automation.</p>
+                </div>
+                <button class="mt-4 md:mt-0 bg-fbBlue hover:bg-blue-600 text-white font-medium px-4 py-2 rounded-lg transition-all fb-glow flex items-center gap-2">
+                    <span>🌐</span> Connect Facebook & Instagram
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-panelDark border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+                            <span class="text-fbBlue">✏️</span> Left Input Panel
+                        </h2>
+
+                        <div class="flex gap-2 p-1 bg-bgDeep border border-slate-700 rounded-xl mb-4">
+                            <button onclick="switchWorkspaceSubTab('ai-mode')" id="btn-ai-mode" class="workspace-sub-link flex-1 py-2 rounded-lg text-xs font-bold transition-all bg-fbBlue text-white shadow">
+                                ✨ Generate with AI
+                            </button>
+                            <button onclick="switchWorkspaceSubTab('upload-mode')" id="btn-upload-mode" class="workspace-sub-link flex-1 py-2 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white">
+                                📁 Upload Own Image
+                            </button>
+                        </div>
+
+                        <div id="ai-mode-content" class="workspace-sub-content space-y-4">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-slate-400 font-bold mb-2">AI Image Custom Prompt</label>
+                                <textarea id="promptInput" oninput="updatePreview()" placeholder="Enter your product details or post concept here..." 
+                                    class="w-full h-36 bg-bgDeep border border-slate-700 rounded-xl p-4 text-white focus:outline-none focus:border-fbBlue focus:ring-2 focus:ring-fbBlue/20 transition-all placeholder-slate-500 resize-none shadow-inner fb-glow-inner"></textarea>
+                            </div>
+                            <button onclick="simulateGeneration()" id="generateBtn" class="w-full bg-fbBlue hover:bg-blue-600 text-white font-semibold py-3 rounded-xl transition-all fb-glow flex justify-center items-center gap-2">
+                                <span>✨</span> Generate Cinematic Image
+                            </button>
+                        </div>
+
+                        <div id="upload-mode-content" class="workspace-sub-content hidden space-y-4">
+                            <label class="block text-xs uppercase tracking-wider text-slate-400 font-bold mb-2">Upload Product Media</label>
+                            <div id="dropZone" class="w-full h-36 border-2 border-dashed border-slate-700 hover:border-fbBlue bg-bgDeep rounded-xl flex flex-col items-center justify-center p-4 cursor-pointer transition-all group">
+                                <span class="text-2xl mb-1 group-hover:scale-110 transition-transform">📤</span>
+                                <p class="text-xs text-slate-300 font-medium">Drag & Drop your image here or <span class="text-fbBlue underline">Browse</span></p>
+                                <p class="text-[10px] text-slate-500 mt-1">Supports .png, .jpg, .jpeg formats</p>
+                                <input type="file" id="fileInput" accept="image/*" class="hidden" onchange="handleFileSelect(this)">
+                            </div>
+                            <div id="uploadSuccessAlert" class="hidden p-3 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-xl text-xs font-medium text-center">
+                                ✅ Image Uploaded Successfully!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-panelDark border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+                            <span class="text-fbBlue">📱</span> Right Live Sandbox Panel
+                        </h2>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="bg-bgDeep p-3 rounded-lg text-center text-xs font-medium text-slate-400 border border-slate-800">Facebook Dark Preview</div>
+                            <div class="bg-bgDeep p-3 rounded-lg text-center text-xs font-medium text-slate-400 border border-slate-800">Instagram Mobile Grid</div>
+                        </div>
+
+                        <div class="bg-[#18191a] text-white rounded-xl p-4 border border-zinc-800 max-w-sm mx-auto shadow-2xl">
+                            <div class="flex items-center gap-2 mb-3">
+                                <div class="w-9 h-9 rounded-full bg-fbBlue flex items-center justify-center font-bold text-sm">Z</div>
+                                <div>
+                                    <div class="text-xs font-semibold">Your Facebook Page</div>
+                                    <div class="text-[10px] text-zinc-400">Just now · 🌐</div>
+                                </div>
+                            </div>
+                            <p id="previewText" class="text-xs text-zinc-200 mb-3">Your generated caption and context will appear here...</p>
+                            <div class="w-full aspect-square bg-[#242526] rounded-lg border border-zinc-700 flex flex-col items-center justify-center overflow-hidden relative group">
+                                <div id="aiLoading" class="hidden text-center space-y-2">
+                                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-fbBlue mx-auto"></div>
+                                    <p class="text-[11px] text-slate-400">Enhancing Prompt Layer via Fal.ai...</p>
+                                </div>
+                                <span id="previewPlaceholder" class="text-xs text-zinc-500 px-4 text-center">AI or Uploaded Image Output Preview Layer</span>
+                                <div id="aiImageResult" class="hidden absolute inset-0 bg-cover bg-center flex items-center justify-center">
+                                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-xs font-bold">Live Mockup View</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="publishBtn" class="hidden w-full mt-6 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)]">
+                        🚀 Publish Directly to My Page
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-panelDark border border-slate-800 rounded-2xl p-6 shadow-xl mt-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-lg font-semibold text-white flex items-center gap-2"><span>📅</span> Content Calendar & Scheduler</h2>
+                    <span class="text-xs text-slate-400 bg-bgDeep px-3 py-1 rounded-full border border-slate-800">June 2026</span>
+                </div>
+                <div class="grid grid-cols-7 gap-2 text-center text-xs font-bold text-slate-400 mb-2 uppercase tracking-wider">
+                    <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                </div>
+                <div class="grid grid-cols-7 gap-2" id="calendarGrid"></div>
+            </div>
+
+            <div class="space-y-6 mt-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-panelDark border border-slate-800 p-5 rounded-xl shadow-lg">
+                        <div class="text-xs text-slate-400 font-bold uppercase tracking-wider">Total Reach</div>
+                        <div class="text-2xl font-bold text-white mt-1">142.9K</div>
+                        <div class="text-xs text-emerald-400 mt-1">↑ 12% vs last week</div>
+                    </div>
+                    <div class="bg-panelDark border border-slate-800 p-5 rounded-xl shadow-lg">
+                        <div class="text-xs text-slate-400 font-bold uppercase tracking-wider">Impressions</div>
+                        <div class="text-2xl font-bold text-white mt-1 font-mono">562,010</div>
+                        <div class="text-xs text-emerald-400 mt-1">↑ 8.4% vs last week</div>
+                    </div>
+                    <div class="bg-panelDark border border-slate-800 p-5 rounded-xl shadow-lg">
+                        <div class="text-xs text-slate-400 font-bold uppercase tracking-wider">Total Likes</div>
+                        <div class="text-2xl font-bold text-fbBlue mt-1">24.5K</div>
+                        <div class="text-xs text-slate-400 mt-1">Across linked profiles</div>
+                    </div>
+                    <div class="bg-panelDark border border-slate-800 p-5 rounded-xl shadow-lg">
+                        <div class="text-xs text-slate-400 font-bold uppercase tracking-wider">Comments</div>
+                        <div class="text-2xl font-bold text-purple-400 mt-1">3,892</div>
+                        <div class="text-xs text-emerald-400 mt-1">↑ 18.2% engagement rate</div>
+                    </div>
+                </div>
+
+                <div class="bg-panelDark border border-slate-800 rounded-2xl p-6 shadow-xl">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4">Meta API Engagement Performance Waveform Graph</h3>
+                    <div class="h-48 w-full bg-bgDeep border border-slate-800 rounded-xl flex items-end justify-between p-4 relative overflow-hidden">
+                        <div class="w-[8%] bg-[#1877F2]/30 h-1/3 rounded-t-md hover:bg-fbBlue transition-colors"></div>
+                        <div class="w-[8%] bg-[#1877F2]/30 h-1/2 rounded-t-md hover:bg-fbBlue transition-colors"></div>
+                        <div class="w-[8%] bg-[#1877F2]/30 h-2/5 rounded-t-md hover:bg-fbBlue transition-colors"></div>
+                        <div class="w-[8%] bg-[#1877F2]/30 h-3/5 rounded-t-md hover:bg-fbBlue transition-colors"></div>
+                        <div class="w-[8%] bg-[#1877F2]/30 h-4/5 rounded-t-md hover:bg-fbBlue transition-colors"></div>
+                        <div class="w-[8%] bg-fbBlue h-[95%] rounded-t-md relative shadow-[0_0_15px_#1877F2]"></div>
+                        <div class="w-[8%] bg-[#1877F2]/30 h-2/3 rounded-t-md hover:bg-fbBlue transition-colors"></div>
+                        <span class="absolute bottom-2 right-4 text-[10px] text-slate-500 font-mono">Live Tracking Active via Meta Graph API v20.0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="admin-tab" class="tab-content hidden space-y-6">
+            <div class="border-b border-slate-800 pb-5 flex justify-between items-center">
+                <div>
+                    <h1 class="text-2xl font-bold text-white flex items-center gap-2"><span class="text-fbBlue">🛠️</span> Developer / Admin Control Dashboard</h1>
+                    <p class="text-sm text-slate-400 mt-1">ZonixAI Infrastructure Control & Dynamic Variable Override Environment</p>
+                </div>
+                <span class="bg-red-500/10 border border-red-500/30 text-red-400 font-bold text-xs uppercase px-3 py-1 rounded-full">Super Admin Active</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-panelDark border border-slate-800 rounded-xl p-5 shadow-lg">
+                        <h3 class="text-xs font-bold uppercase text-slate-400 tracking-wider mb-4">Meta OAuth Connection Status</h3>
+                        <div class="flex items-center justify-between p-3 bg-bgDeep border border-slate-800 rounded-lg">
+                            <span class="text-xs text-white">App Token Status</span>
+                            <span class="text-xs bg-emerald-500/20 border border-emerald-500 text-emerald-400 px-2 py-0.5 rounded-md font-bold">LIVE / VALID</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2">
+                    <form onsubmit="event.preventDefault(); alert('Configurations saved!');" class="bg-panelDark border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
+                        <h2 class="text-lg font-semibold text-white flex items-center gap-2 border-b border-slate-800 pb-3"><span>🎛️</span> Global API Dynamic Switch Panel</h2>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">Fal.ai Credentials (FAL_KEY)</label>
+                            <input type="password" value="9291a5a4-9dde-4844-a0cf-04905baaf7fa:0a50ba7107ab6506de8be54126f2bd1c" class="w-full font-mono text-sm bg-bgDeep border border-slate-700 rounded-lg p-3 text-emerald-400 focus:outline-none focus:border-fbBlue">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">Meta Public App ID</label>
+                                <input type="text" value="1429141375637556" class="w-full font-mono text-sm bg-bgDeep border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:border-fbBlue">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">Meta App Secret Key</label>
+                                <input type="password" value="86d0799bf8609e429099a7d29b844510" class="w-full font-mono text-sm bg-bgDeep border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:border-fbBlue">
+                            </div>
+                        </div>
+                        <div class="flex justify-end"><button type="submit" class="bg-fbBlue hover:bg-blue-600 text-white font-bold px-6 py-3 rounded-xl transition-all fb-glow">Save Global Configurations</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="about-tab" class="tab-content hidden max-w-4xl mx-auto space-y-8">
+            <div class="text-center py-12 border-b border-slate-800">
+                <span class="text-fbBlue font-bold tracking-widest uppercase text-xs">Our Brand Vision</span>
+                <h1 class="text-3xl md:text-4xl font-extrabold text-white mt-2 mb-4 tracking-tight">About ZonixAI Poster Studio</h1>
+                <p class="text-slate-400 max-w-xl mx-auto text-sm leading-relaxed">The ultimate automation studio bridging the gap between Cinematic AI Visual Artworks and native Meta Social Media launch layers.</p>
+            </div>
+            
+            <section class="bg-panelDark border border-slate-800 rounded-2xl p-6 shadow-md">
+                <h2 class="text-lg font-bold text-white mb-3 flex items-center gap-2"><span class="text-fbBlue">🎯</span> আমাদের লক্ষ্য ও উদ্দেশ্য</h2>
+                <p class="text-slate-300 text-sm leading-relaxed">বর্তমানে ই-কমার্স এবং ডিজিটাল ক্রিয়েটরদের জন্য কন্টেন্ট তৈরি ও পোস্টিং অনেক সময়সাপেক্ষ কাজ। <strong>ZonixAI</strong> এই সম্পূর্ণ প্রক্রিয়াটিকে ১-ক্লিকে নামিয়ে আনে। কৃত্রিম বুদ্ধিমত্তা প্রযুক্তির সাহায্যে সিনেমাটিক ইমেজ জেনারেট অথবা নিজস্ব মিডিয়া আপলোড করে মেটা এন্ডপয়েন্টের মাধ্যমে সরাসরি ফেসবুক ও ইনস্টাগ্রামে পোস্ট করার সহজ সুবিধা দিচ্ছে এই প্ল্যাটফর্ম।</p>
+            </section>
+        </div>
+
+        <div id="docs-tab" class="tab-content hidden max-w-4xl mx-auto space-y-6">
+            <div class="py-10 border-b border-slate-800 mb-4">
+                <h1 class="text-3xl font-extrabold text-white tracking-tight flex items-center gap-3"><span class="text-fbBlue">📖</span> স্টেপ-বাই-স্টেপ ইউজার গাইড ও ডকুমেন্টেশন</h1>
+            </div>
+            <div class="space-y-4" id="documentationSteps"></div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
